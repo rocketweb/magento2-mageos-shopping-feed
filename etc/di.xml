@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="MagoAssistant\Mago\Service\Tool\ToolRegistry">
+        <arguments>
+            <argument name="tools" xsi:type="array">
+                <item name="shopping_feed_list" xsi:type="object">MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedList</item>
+                <item name="shopping_feed_types" xsi:type="object">MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedTypes</item>
+                <item name="shopping_feed_create" xsi:type="object">MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedCreate</item>
+                <item name="shopping_feed_test" xsi:type="object">MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedTest</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Proxies: the registry constructs every tool before asking isAvailable(), and nothing from
+         MageOS_ShoppingFeed may be constructed while that module is disabled. -->
+    <type name="MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedList">
+        <arguments>
+            <argument name="feedList" xsi:type="object">MagoAssistant\MageosShoppingFeed\Model\FeedList\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedTypes">
+        <arguments>
+            <argument name="feedTypes" xsi:type="object">MagoAssistant\MageosShoppingFeed\Model\FeedTypeCatalog\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedCreate">
+        <arguments>
+            <argument name="feedCreator" xsi:type="object">MagoAssistant\MageosShoppingFeed\Model\FeedCreator\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="MagoAssistant\MageosShoppingFeed\Service\Tool\ShoppingFeedTest">
+        <arguments>
+            <argument name="feedTestRun" xsi:type="object">MagoAssistant\MageosShoppingFeed\Model\FeedTestRun\Proxy</argument>
+        </arguments>
+    </type>
+</config>

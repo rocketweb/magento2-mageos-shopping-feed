@@ -1,0 +1,30 @@
+{
+    "name": "mago-assistant/magento2-mageos-shopping-feed",
+    "description": "Mago Assistant add-on: list, create and test Mage-OS Shopping Feed product feeds from the admin chat",
+    "type": "magento2-module",
+    "keywords": [
+        "magento2",
+        "mage-os",
+        "mago",
+        "mago-addon",
+        "shopping-feed"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "mage-os/module-shopping-feed": "^1.3 || dev-release/1.3.0",
+        "mago-assistant/magento2-mago": "^1.1",
+        "magento/framework": "^103.0",
+        "magento/module-backend": ">=100.0 <200.0",
+        "magento/module-catalog": ">=100.0 <200.0",
+        "magento/module-store": ">=100.0 <200.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MagoAssistant\\MageosShoppingFeed\\": ""
+        }
+    }
+}
